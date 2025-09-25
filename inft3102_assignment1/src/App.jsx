@@ -1,16 +1,18 @@
-//importing all the componeents for boilerplate
 import React from 'react';
+import './index.css';
+
+// layout components
 import Header from './ui/Header';
 import NavBar from './ui/NavBar';
 import Footer from './ui/Footer';
+
+// page components
 import Home from './pages/homepage';
 import Products from './pages/product';
 
-//main app component, going to test and make sure everything is working here
-//(Should be rendering all components here, havent set it up to render compoonents only when needed yet)
 function App() {
   return (
-    <div>
+    <div className="app">
       <Header title="Product Showcase" />
       <NavBar />
       <main>

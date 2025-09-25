@@ -1,12 +1,10 @@
 import React from 'react';
-
-//for now, just building boilerplate footer
+//for now, just a boilerplate footer
 function Footer() {
     return (
-        <footer>
-            <p>&copy; 2025- Assigment1</p>
+        <footer className="site-footer">
+            <p>&copy; Assignment 1- ecommerce site</p>
         </footer>
     );
 }
-
 export default Footer;
