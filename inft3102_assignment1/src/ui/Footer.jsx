@@ -1,3 +1,4 @@
+
 import React from 'react';
 //for now, just a boilerplate footer
 function Footer() {
@@ -8,3 +9,4 @@ function Footer() {
     );
 }
 export default Footer;
+
