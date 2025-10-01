@@ -1,4 +1,48 @@
+
 [
-    {"id": 1, "name": "Sample A", "price": 19.99, "image": "/placeholder-a.png", "description": "First product" },
-    {"id": 2, "name": "Sample B", "price": 29.99, "image": "/placeholder-b.png", "description": "Second product" }
+  {
+    "id": 1,
+    "name": "Sample A",
+    "price": 19.99,
+    "image": "/placeholder-a.png",
+    "description": "First product",
+    "longDescription": "Sample A is a versatile demo product used to showcase the detail page. It includes additional descriptive text, features, and placeholder specs.",
+    "category": "General",
+    "stock": "In Stock",
+    "specs": {
+      "Weight": "1.2kg",
+      "Dimensions": "10x5x3 in",
+      "Color": "Red"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Sample B",
+    "price": 29.99,
+    "image": "/placeholder-b.png",
+    "description": "Second product",
+    "longDescription": "Sample B demonstrates how multiple items in your catalog will render in the detail view. It shows category, stock status, and product specs.",
+    "category": "General",
+    "stock": "Low Stock",
+    "specs": {
+      "Weight": "1.5kg",
+      "Dimensions": "12x6x4 in",
+      "Color": "Blue"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Sample C",
+    "price": 39.99,
+    "image": "/placeholder-c.png",
+    "description": "Third product",
+    "longDescription": "Sample C is included to give you a third test product, useful for testing routing and related product features.",
+    "category": "Specials",
+    "stock": "Out of Stock",
+    "specs": {
+      "Weight": "2.0kg",
+      "Dimensions": "14x7x5 in",
+      "Color": "Green"
+    }
+  }
 ]

@@ -1,24 +1,25 @@
 import React from 'react';
+import { Link } from 'react-router-dom';  // importing Link to connect with React Router
 
 // building card boilerplate
 function ProductCard({ product }) {
-  //Defining default values for worst case scenario
-    const {
+  // Defining default values for worst case scenario
+  const {
     id = '00000',
     name = 'Untitled Product',
-    //NOTE TO SELF: put a placeholder in /public
+    // NOTE TO SELF: put a placeholder in /public
     image = '/placeholder.png',       
     description = 'No description yet.',
     price = 0.00,
   } = product || {};
 
-  //formatting the price... need to concat to string since it is money
+  // formatting the price... need to concat to string since it is money
   const displayPrice =
     typeof price === 'number' ? `$${price.toFixed(2)}` :
     typeof price === 'string' ? price :
     '—';
 
-  //building the card structure
+  // building the card structure
   return (
     <article className="product-card">
       <div className="product-image-wrap">
@@ -28,10 +29,10 @@ function ProductCard({ product }) {
       <p className="product-description">{description}</p>
       <p className="product-price">{displayPrice}</p>
 
-      {/* placeholder action for now... i just wanna see if it'll register the click */}
-      <button type="button" onClick={() => console.log('View product', id)}>
-        View
-      </button>
+      {/* replacing the placeholder button with a Link that routes to product detail page */}
+      <Link to={`/product/${id}`} className="view-link">
+        View Details
+      </Link>
     </article>
   );
 }

@@ -1,21 +1,41 @@
 import React from 'react';
+//making sure the navbar works with react-router 
+import { NavLink } from 'react-router-dom';
 
-//for now, just a boilerplate nav bar
+//making sure it handles clicks
 function NavBar() {
-    //making sure the links work in the console for now
-    const handleClick = (section) => {
-        console.log(`Navigating to ${section}`);
-    };
+  const handleClick = (route) => {
+    console.log(`Navigating to ${route}`);
+  };
 
-    return (
-        //simple nav bar structure
-        <nav className="site-nav">
-            <ul>
-                <li><a href="#home" onClick={() => handleClick('home')}>Home</a></li>
-                <li><a href="#products" onClick={() => handleClick('products')}>Shop</a></li>
-            </ul>
-        </nav>
-    );
+  return (
+    <nav className="site-nav">
+      <ul>
+        {/* Using NavLink to apply active class based on current route */}
+        <li>
+          {/*This is for the homepage*/}
+          <NavLink 
+            to="/" 
+            end 
+            onClick={() => handleClick('/')} 
+            className={({ isActive }) => isActive ? 'active' : undefined}
+          >
+            Home
+          </NavLink>
+        </li>
+        {/*This is for the products page*/}
+        <li>
+          <NavLink 
+            to="/products" 
+            onClick={() => handleClick('/products')} 
+            className={({ isActive }) => isActive ? 'active' : undefined}
+          >
+            Products
+          </NavLink>
+        </li>
+      </ul>
+    </nav>
+  );
 }
 
 export default NavBar;
