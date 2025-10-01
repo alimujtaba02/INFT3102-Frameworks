@@ -12,20 +12,6 @@ import Home from './pages/homepage';
 import Products from './pages/product';
 import ProductDetail from './pages/ProductDetail';
 
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import './index.css';
-
-// layout
-import Header from './ui/Header';
-import NavBar from './ui/NavBar';
-import Footer from './ui/Footer';
-
-// pages
-import Home from './pages/homepage';
-import Products from './pages/product';
-import ProductDetail from './pages/ProductDetail'; // make sure this file exists
-
 function App() {
   return (
     <BrowserRouter>
