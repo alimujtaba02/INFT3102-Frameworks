@@ -3,8 +3,6 @@ import { HStack, Link as ChakraLink } from '@chakra-ui/react';
 import { NavLink } from 'react-router-dom';
 
 // implementing chakra styling
-
-//console check to make sure it still works
 function NavBar() {
   return (
     <HStack

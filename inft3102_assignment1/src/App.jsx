@@ -25,7 +25,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<Products />} />
             <Route path="/product/:id" element={<ProductDetail />} />
-            {/* Optional 404 */}
+            {/* todo: make this a 404 */}
             <Route path="*" element={<Box p={8}><h1>Not Found</h1></Box>} />
           </Routes>
         </Box>

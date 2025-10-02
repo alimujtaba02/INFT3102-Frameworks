@@ -28,5 +28,6 @@ function Products() {
     </Box>
   );
 }
-
+//todo: add pagination if there are more than 10 products
+//todo: quality of life: show 2 products per row on computer, 1 per row on mobile
 export default Products;

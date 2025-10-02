@@ -23,7 +23,8 @@ function Homepage() {
     <Box as="main" bg="transparent" py={{ base: 12, md: 16 }}>
       <Container maxW="6xl" px={{ base: 6, md: 8 }}>
         <Stack spacing={{ base: 12, md: 20 }}>
-          {/* Hero Section */}
+          {/* A hero section; just an overview of what the company sells */}
+          {/* todo: ask GPT to generate an image for this */}
           <SimpleGrid columns={{ base: 1, md: 2 }} gap={{ base: 10, md: 16 }} alignItems="center">
             <Stack spacing={6}>
               <Heading fontFamily="'Playfair Display', serif" fontSize={{ base: '3xl', md: '4xl' }} color="brand.700" lineHeight={1.2}>
@@ -56,6 +57,7 @@ function Homepage() {
           </SimpleGrid>
 
           {/* Featured products */}
+          {/* todo: turn this into a carousel, add a section for featured into the JSON... making it a grid for now */}
           <Stack spacing={6}>
             <Heading fontFamily="'Playfair Display', serif" fontSize={{ base: '2xl', md: '3xl' }} color="earth.500">
               Featured Products

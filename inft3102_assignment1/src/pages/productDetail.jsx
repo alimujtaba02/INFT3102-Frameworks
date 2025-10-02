@@ -9,15 +9,18 @@ import {
   Image,
   SimpleGrid,
   Stack,
+  Separator,
   Text,
 } from '@chakra-ui/react';
 import products from '../data/products.json';
 
 // Product detail page styled to mirror the mockup's detail layout
 function ProductDetail() {
+// Using useParams to extract the product ID from the URL
   const { id } = useParams();
   const product = products.find((p) => p.id === parseInt(id, 10));
 
+  //creating a page if the user inputs an ID which does not exist
   if (!product) {
     return (
       <Container maxW="4xl" py={16} px={{ base: 6, md: 8 }}>
@@ -33,6 +36,7 @@ function ProductDetail() {
     );
   }
 
+  //creating a constructor for the product details
   const { name, description, longDescription, price, category, stock, specs, image } = product;
 
   return (
@@ -83,7 +87,7 @@ function ProductDetail() {
 
             {specs && (
               <Stack spacing={4}>
-                <Divider borderColor="divider" />
+                <Separator borderColor="divider" />
                 <Heading fontSize="lg" color="earth.500" fontFamily="'Playfair Display', serif">
                   Specifications
                 </Heading>
