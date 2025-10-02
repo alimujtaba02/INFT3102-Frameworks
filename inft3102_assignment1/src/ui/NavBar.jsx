@@ -1,40 +1,50 @@
 import React from 'react';
-//making sure the navbar works with react-router 
+import { HStack, Link as ChakraLink } from '@chakra-ui/react';
 import { NavLink } from 'react-router-dom';
 
-//making sure it handles clicks
-function NavBar() {
-  const handleClick = (route) => {
-    console.log(`Navigating to ${route}`);
-  };
+// implementing chakra styling
 
+//console check to make sure it still works
+function NavBar() {
   return (
-    <nav className="site-nav">
-      <ul>
-        {/* Using NavLink to apply active class based on current route */}
-        <li>
-          {/*This is for the homepage*/}
-          <NavLink 
-            to="/" 
-            end 
-            onClick={() => handleClick('/')} 
-            className={({ isActive }) => isActive ? 'active' : undefined}
-          >
-            Home
-          </NavLink>
-        </li>
-        {/*This is for the products page*/}
-        <li>
-          <NavLink 
-            to="/products" 
-            onClick={() => handleClick('/products')} 
-            className={({ isActive }) => isActive ? 'active' : undefined}
-          >
-            Products
-          </NavLink>
-        </li>
-      </ul>
-    </nav>
+    <HStack
+      as="nav"
+      spacing={{ base: 6, md: 10 }}
+      align="center"
+    >
+      {/* Homepage */}
+      <ChakraLink
+        as={NavLink}
+        to="/"
+        end
+        px={1}
+        fontSize="sm"
+        fontWeight="semibold"
+        letterSpacing="wider"
+        textTransform="uppercase"
+        color="brand.700"
+        _hover={{ color: 'brand.800' }}
+        _activeLink={{ color: 'brand.900', borderBottom: '2px solid', borderColor: 'brand.600' }}
+      >
+        Home
+      </ChakraLink>
+
+      {/* Products page */}
+      <ChakraLink
+        as={NavLink}
+        to="/products"
+        px={1}
+        fontSize="sm"
+        fontWeight="semibold"
+        letterSpacing="wider"
+        textTransform="uppercase"
+        color="brand.700"
+        _hover={{ color: 'brand.800' }}
+        _activeLink={{ color: 'brand.900', borderBottom: '2px solid', borderColor: 'brand.600' }}
+      >
+        Products
+      </ChakraLink>
+    </HStack>
   );
 }
 

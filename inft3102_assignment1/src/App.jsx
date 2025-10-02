@@ -1,10 +1,10 @@
 import React from 'react';
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Box, Flex } from '@chakra-ui/react';
 import './index.css';
 
 // layout components
 import Header from './ui/Header';
-import NavBar from './ui/NavBar';
 import Footer from './ui/Footer';
 
 // page components
@@ -15,30 +15,27 @@ import ProductDetail from './pages/ProductDetail';
 function App() {
   return (
     <BrowserRouter>
-      <div className="app">
-        {/* The header and Navbar must always show, so add them here*/}
-        <Header title="Product Showcase" />
-        <NavBar />
+      <Flex direction="column" minH="100vh" bg="background">
+        {/*Removed the navbar render- including it in the header */}
+        <Header title="Pure Essence" />
 
-        <main>
-          
+        <Box as="main" flex="1">
           <Routes>
             {/* Define routes for different pages */}
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<Products />} />
             <Route path="/product/:id" element={<ProductDetail />} />
             {/* Optional 404 */}
-            <Route path="*" element={<div><h1>Not Found</h1></div>} />
+            <Route path="*" element={<Box p={8}><h1>Not Found</h1></Box>} />
           </Routes>
-        </main>
+        </Box>
 
         <Footer />
-      </div>
+      </Flex>
     </BrowserRouter>
   );
 }
 
 export default App;
-
 
 

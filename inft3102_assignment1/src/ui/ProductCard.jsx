@@ -1,39 +1,91 @@
 import React from 'react';
-import { Link } from 'react-router-dom';  // importing Link to connect with React Router
+import { Link as RouterLink } from 'react-router-dom';
+import {
+  Button,
+  Card,
+  Heading,
+  Image,
+  Stack,
+  Text,
+} from '@chakra-ui/react';
 
-// building card boilerplate
+
 function ProductCard({ product }) {
   // Defining default values for worst case scenario
   const {
     id = '00000',
     name = 'Untitled Product',
-    // NOTE TO SELF: put a placeholder in /public
-    image = '/placeholder.png',       
+    image = '/placeholder.png',
     description = 'No description yet.',
-    price = 0.00,
+    price = 0.0,
   } = product || {};
 
-  // formatting the price... need to concat to string since it is money
+  // Formatting the price... need to concat to string since it is money
   const displayPrice =
-    typeof price === 'number' ? `$${price.toFixed(2)}` :
-    typeof price === 'string' ? price :
-    '—';
+    typeof price === 'number'
+      ? `$${price.toFixed(2)}`
+      : typeof price === 'string'
+      ? price
+      : '—';
 
-  // building the card structure
+  //creating a card like display for each product; taken from chakra ui docs, styled to match the mockup    
   return (
-    <article className="product-card">
-      <div className="product-image-wrap">
-        <img src={image} alt={name} className="product-image" />
-      </div>
-      <h2 className="product-name">{name}</h2>
-      <p className="product-description">{description}</p>
-      <p className="product-price">{displayPrice}</p>
+    <Card.Root
+      as="article"
+      flexDirection={{ base: 'column', md: 'row' }}
+      overflow="hidden"
+      maxW="2xl"
+      bg="card"
+      border="1px solid"
+      borderColor="cream.300"
+      boxShadow="soft"
+      transition="all 0.2s ease"
+      _hover={{ transform: 'translateY(-4px)', boxShadow: '0 16px 32px rgba(60, 42, 16, 0.16)' }}
+    >
+    {/*todo: get GPT to generate a placeholder image */}
+      <Image
+        src={image}
+        alt={name}
+        objectFit="cover"
+        maxW={{ base: '100%', md: '220px' }}
+        minH={{ base: '200px', md: '100%' }}
+        bg="cream.200"
+      />
 
-      {/* replacing the placeholder button with a Link that routes to product detail page */}
-      <Link to={`/product/${id}`} className="view-link">
-        View Details
-      </Link>
-    </article>
+      <Stack flex="1" spacing={0}>
+        <Card.Body px={{ base: 5, md: 6 }} py={5} flex="1">
+          <Stack spacing={3}>
+            <Heading fontSize="xl" fontWeight="semibold" color="earth.500" noOfLines={1}>
+              {name}
+            </Heading>
+            <Text color="earth.400" noOfLines={2}>
+              {description}
+            </Text>
+            <Text fontWeight="bold" fontSize="lg" color="brand.700">
+              {displayPrice}
+            </Text>
+          </Stack>
+        </Card.Body>
+
+        <Card.Footer px={{ base: 5, md: 6 }} pb={5} pt={0}>
+          <Button
+            as={RouterLink}
+            to={`/product/${id}`}
+            bg="brand.600"
+            color="white"
+            size="sm"
+            fontWeight="semibold"
+            letterSpacing="wider"
+            textTransform="uppercase"
+            borderRadius="md"
+            _hover={{ bg: 'brand.700' }}
+            _active={{ bg: 'brand.800' }}
+          >
+            View Details
+          </Button>
+        </Card.Footer>
+      </Stack>
+    </Card.Root>
   );
 }
 
