@@ -13,6 +13,7 @@ import {
   Text,
 } from '@chakra-ui/react';
 import products from '../data/products.json';
+import { resolveProductImage } from '../utils/productImages';
 
 // Product detail page styled to mirror the mockup's detail layout
 function ProductDetail() {
@@ -37,7 +38,47 @@ function ProductDetail() {
   }
 
   //creating a constructor for the product details
-  const { name, description, longDescription, price, category, stock, specs, image } = product;
+  const {
+    name,
+    description,
+    longDescription,
+    price,
+    category,
+    stock,
+    specs = {},
+    image,
+    texture,
+    scentProfile,
+    keyIngredients = [],
+    notes = {},
+  } = product;
+
+  // build out the primary card specs pulled from richer product data
+  const profileSpecs = [
+    { label: 'Texture', value: texture },
+    { label: 'Scent Profile', value: scentProfile },
+    {
+      label: 'Key Ingredients',
+      value: keyIngredients.length ? keyIngredients.join(', ') : undefined,
+    },
+  ].filter((detail) => Boolean(detail.value));
+
+  // keep top and base notes together so they render in one block
+  const noteDetails = [
+    { label: 'Top Notes', value: notes.top },
+    { label: 'Base Notes', value: notes.base },
+  ].filter((detail) => Boolean(detail.value));
+
+  // store size-focused details separately for the second grid
+  const additionalSpecs = [];
+  if (specs.Weight) additionalSpecs.push({ label: 'Weight', value: specs.Weight });
+  if (specs.Dimensions) additionalSpecs.push({ label: 'Dimensions', value: specs.Dimensions });
+  if (!specs.Dimensions && specs.Volume)
+    additionalSpecs.push({ label: 'Volume', value: specs.Volume });
+  if (specs['Burn Time'])
+    additionalSpecs.push({ label: 'Burn Time', value: specs['Burn Time'] });
+  if (specs['Skin Type'])
+    additionalSpecs.push({ label: 'Skin Type', value: specs['Skin Type'] });
 
   return (
     <Box as="section" py={{ base: 12, md: 16 }}>
@@ -55,7 +96,7 @@ function ProductDetail() {
 
         <SimpleGrid columns={{ base: 1, md: 2 }} gap={{ base: 10, md: 16 }} alignItems="start">
           <Box bg="cream.200" borderRadius="xl" p={{ base: 6, md: 8 }} boxShadow="soft">
-            <Image src={image} alt={name} w="100%" h="100%" objectFit="cover" borderRadius="lg" bg="cream.100" />
+            <Image src={resolveProductImage(image)} alt={name} w="100%" h="100%" objectFit="cover" borderRadius="lg" bg="cream.100" />
           </Box>
 
           <Stack spacing={6}>
@@ -85,31 +126,77 @@ function ProductDetail() {
               )}
             </Stack>
 
-            {specs && (
+            {(profileSpecs.length > 0 || noteDetails.length > 0 || additionalSpecs.length > 0) && (
               <Stack spacing={4}>
                 <Separator borderColor="divider" />
                 <Heading fontSize="lg" color="earth.500" fontFamily="'Playfair Display', serif">
                   Specifications
                 </Heading>
-                <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={4}>
-                  {Object.entries(specs).map(([label, value]) => (
-                    <Box
-                      key={label}
-                      bg="cream.100"
-                      borderRadius="md"
-                      p={4}
-                      border="1px solid"
-                      borderColor="cream.300"
-                    >
-                      <Text fontSize="xs" textTransform="uppercase" letterSpacing="wider" color="subtle" mb={1}>
-                        {label}
-                      </Text>
-                      <Text color="earth.400" fontWeight="semibold">
-                        {value}
-                      </Text>
-                    </Box>
-                  ))}
-                </SimpleGrid>
+
+                {(profileSpecs.length > 0 || noteDetails.length > 0) && (
+                  <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={4}>
+                    {profileSpecs.map(({ label, value }) => (
+                      <Box
+                        key={label}
+                        bg="cream.100"
+                        borderRadius="md"
+                        p={4}
+                        border="1px solid"
+                        borderColor="cream.300"
+                      >
+                        <Text fontSize="xs" textTransform="uppercase" letterSpacing="wider" color="subtle" mb={1}>
+                          {label}
+                        </Text>
+                        <Text color="earth.400" fontWeight="semibold">
+                          {value}
+                        </Text>
+                      </Box>
+                    ))}
+
+                    {noteDetails.length > 0 && (
+                      <Box
+                        bg="cream.100"
+                        borderRadius="md"
+                        p={4}
+                        border="1px solid"
+                        borderColor="cream.300"
+                      >
+                        <Text fontSize="xs" textTransform="uppercase" letterSpacing="wider" color="subtle" mb={3}>
+                          Notes
+                        </Text>
+                        <Stack spacing={1} color="earth.400" fontWeight="semibold">
+                          {noteDetails.map(({ label, value }) => (
+                            <Text key={label}>
+                              <Box as="span" fontWeight="medium" color="earth.500">{label}:</Box> {value}
+                            </Text>
+                          ))}
+                        </Stack>
+                      </Box>
+                    )}
+                  </SimpleGrid>
+                )}
+
+                {additionalSpecs.length > 0 && (
+                  <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={4}>
+                    {additionalSpecs.map(({ label, value }) => (
+                      <Box
+                        key={label}
+                        bg="cream.100"
+                        borderRadius="md"
+                        p={4}
+                        border="1px solid"
+                        borderColor="cream.300"
+                      >
+                        <Text fontSize="xs" textTransform="uppercase" letterSpacing="wider" color="subtle" mb={1}>
+                          {label}
+                        </Text>
+                        <Text color="earth.400" fontWeight="semibold">
+                          {value}
+                        </Text>
+                      </Box>
+                    ))}
+                  </SimpleGrid>
+                )}
               </Stack>
             )}
           </Stack>

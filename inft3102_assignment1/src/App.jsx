@@ -24,6 +24,7 @@ function App() {
             {/* Define routes for different pages */}
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<Products />} />
+            <Route path="/products/:page" element={<Products />} />
             <Route path="/product/:id" element={<ProductDetail />} />
             {/* todo: make this a 404 */}
             <Route path="*" element={<Box p={8}><h1>Not Found</h1></Box>} />
@@ -37,5 +38,4 @@ function App() {
 }
 
 export default App;
-
 

@@ -8,6 +8,7 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react';
+import { resolveProductImage } from '../utils/productImages';
 
 
 function ProductCard({ product }) {
@@ -15,7 +16,7 @@ function ProductCard({ product }) {
   const {
     id = '00000',
     name = 'Untitled Product',
-    image = '/placeholder.png',
+    image = 'soap',
     description = 'No description yet.',
     price = 0.0,
   } = product || {};
@@ -29,6 +30,8 @@ function ProductCard({ product }) {
       : '—';
 
   //creating a card like display for each product; taken from chakra ui docs, styled to match the mockup    
+  const cardImage = resolveProductImage(image);
+
   return (
     <Card.Root
       as="article"
@@ -44,7 +47,7 @@ function ProductCard({ product }) {
     >
     {/*todo: get GPT to generate a placeholder image */}
       <Image
-        src={image}
+        src={cardImage}
         alt={name}
         objectFit="cover"
         maxW={{ base: '100%', md: '220px' }}
