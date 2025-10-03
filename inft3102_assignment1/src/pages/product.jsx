@@ -1,15 +1,17 @@
 import React, { useMemo } from 'react';
 import { Box, Container, Heading, Stack, Text, useBreakpointValue } from '@chakra-ui/react';
 import { useNavigate, useParams } from 'react-router-dom';
-import products from '../data/products.json';
 import ProductList from '../ui/ProductList';
+import { useProducts } from '../context/ProductContext.jsx';
 
 // Products page styled to reflect the mockup catalogue grid
 function Products() {
   const navigate = useNavigate();
   const { page: pageParam } = useParams();
   const pageSize = useBreakpointValue({ base: 5, md: 10 }) ?? 10;
+  const { products } = useProducts();
 
+  // total counts come from context so the numbers stay in sync with global filters
   const totalItems = products.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
 
@@ -19,12 +21,14 @@ function Products() {
     return numeric;
   }, [pageParam]);
 
+  // clamp any out-of-range values (e.g. manual URL edits) to the available page span
   const safePage = useMemo(() => {
     if (parsedPage < 1) return 1;
     if (parsedPage > totalPages) return totalPages;
     return parsedPage;
   }, [parsedPage, totalPages]);
 
+  // keep the router in sync whenever the safe value disagrees with the URL param
   React.useEffect(() => {
     if (parsedPage !== safePage) {
       const targetPath = safePage === 1 ? '/products' : `/products/${safePage}`;
@@ -32,6 +36,7 @@ function Products() {
     }
   }, [parsedPage, safePage, navigate]);
 
+  // central handler so pagination controls can push the next page into the URL
   const handlePageChange = (nextPage) => {
     const clamped = Math.min(Math.max(nextPage, 1), totalPages);
     const targetPath = clamped === 1 ? '/products' : `/products/${clamped}`;
@@ -52,7 +57,6 @@ function Products() {
           </Stack>
 
           <ProductList
-            products={products}
             page={safePage}
             pageSize={pageSize}
             onPageChange={handlePageChange}

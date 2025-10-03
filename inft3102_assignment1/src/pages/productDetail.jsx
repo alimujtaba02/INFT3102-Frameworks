@@ -12,13 +12,15 @@ import {
   Separator,
   Text,
 } from '@chakra-ui/react';
-import products from '../data/products.json';
 import { resolveProductImage } from '../utils/productImages';
+import { useProducts } from '../context/ProductContext.jsx';
 
 // Product detail page styled to mirror the mockup's detail layout
 function ProductDetail() {
 // Using useParams to extract the product ID from the URL
   const { id } = useParams();
+  const { products } = useProducts();
+  // the shared context ensures we render the same data set the catalogue page uses
   const product = products.find((p) => p.id === parseInt(id, 10));
 
   //creating a page if the user inputs an ID which does not exist

@@ -10,15 +10,17 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react';
-import products from '../data/products.json';
 import ProductCard from '../ui/ProductCard';
 import heroImage from '../assets/LandingPageGraphic.png';
+import { useProducts } from '../context/ProductContext.jsx';
 
 
 
 // Home page designed to mirror the mockup layout
 function Homepage() {
-  const featuredProducts = products.slice(0, 3);
+  const { products } = useProducts();
+  // slice once so the featured grid automatically updates if the master list changes order
+  const featuredProducts = React.useMemo(() => products.slice(0, 3), [products]);
 
   return (
     <Box as="main" bg="transparent" py={{ base: 12, md: 16 }}>

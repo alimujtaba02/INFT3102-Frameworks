@@ -2,47 +2,23 @@ import React from 'react';
 import { Box, Flex, SimpleGrid, Stack, Text, chakra } from '@chakra-ui/react';
 import PaginationControls from './Pagination.jsx'
 import ProductCard from './ProductCard.jsx';
+import { useProducts } from '../context/ProductContext.jsx';
 
-const ALL_CATEGORY = 'ALL';
 const CategorySelect = chakra('select');
 
-function ProductList({ products = [], page: controlledPage, pageSize = 10, onPageChange }) {
-  // track which category is currently active in the filter dropdown
-  const [selectedCategory, setSelectedCategory] = React.useState(ALL_CATEGORY);
+function ProductList({ page: controlledPage, pageSize = 10, onPageChange }) {
+  // pull the canonical product list + active filters from context so every page stays in sync
+  const { filteredProducts, categories, category, setCategory, ALL_CATEGORY } = useProducts();
   // detect whether the parent is controlling pagination via props, otherwise manage it here
   const isControlled = typeof controlledPage === 'number' && typeof onPageChange === 'function';
   const [internalPage, setInternalPage] = React.useState(1);
 
-  // build a sorted list of unique categories every time the product data changes
-  const categories = React.useMemo(() => {
-    const unique = new Set();
-    products.forEach((product) => {
-      if (product?.category) {
-        unique.add(product.category);
-      }
-    });
-    return [ALL_CATEGORY, ...Array.from(unique).sort((a, b) => a.localeCompare(b))];
-  }, [products]);
-
-  // if the available categories change under us (e.g. data refresh), fall back to "All"
+  // when the global category filter changes, reset the internal cursor so fresh results start at page 1
   React.useEffect(() => {
-    if (!categories.includes(selectedCategory)) {
-      setSelectedCategory(ALL_CATEGORY);
-      if (isControlled) {
-        onPageChange?.(1);
-      } else {
-        setInternalPage(1);
-      }
+    if (!isControlled) {
+      setInternalPage(1);
     }
-  }, [categories, selectedCategory, isControlled, onPageChange]);
-
-  // re-run the filter every time the active category or product data changes
-  const filteredProducts = React.useMemo(() => {
-    if (selectedCategory === ALL_CATEGORY) {
-      return products;
-    }
-    return products.filter((product) => product?.category === selectedCategory);
-  }, [products, selectedCategory]);
+  }, [category, isControlled]);
 
   // collect pagination stats so the grid knows how many items to show per page
   const currentPage = isControlled ? controlledPage : internalPage;
@@ -68,7 +44,7 @@ function ProductList({ products = [], page: controlledPage, pageSize = 10, onPag
 
   const handleCategoryChange = (event) => {
     const nextCategory = event.target.value;
-    setSelectedCategory(nextCategory);
+    setCategory(nextCategory);
     // bounce back to page one whenever the filter toggles so results always exist
     if (isControlled) {
       onPageChange?.(1);
@@ -94,7 +70,7 @@ function ProductList({ products = [], page: controlledPage, pageSize = 10, onPag
             Filter by
           </Text>
           <CategorySelect
-            value={selectedCategory}
+            value={category}
             onChange={handleCategoryChange}
             maxW="220px"
             bg="cream.100"
@@ -107,9 +83,9 @@ function ProductList({ products = [], page: controlledPage, pageSize = 10, onPag
             _hover={{ borderColor: 'brand.500' }}
             _focus={{ borderColor: 'brand.600', boxShadow: '0 0 0 1px var(--chakra-colors-brand-600)' }}
           >
-            {categories.map((category) => (
-              <option key={category} value={category}>
-                {category === ALL_CATEGORY ? 'All Categories' : category}
+            {categories.map((categoryName) => (
+              <option key={categoryName} value={categoryName}>
+                {categoryName === ALL_CATEGORY ? 'All Categories' : categoryName}
               </option>
             ))}
           </CategorySelect>
@@ -135,6 +111,7 @@ function ProductList({ products = [], page: controlledPage, pageSize = 10, onPag
         </Box>
       )}
 
+      {/* only show pagination if there's more than one page of results */}
       {totalPages > 1 && (
         <PaginationControls
           page={safePage}
@@ -146,5 +123,7 @@ function ProductList({ products = [], page: controlledPage, pageSize = 10, onPag
     </Stack>
   );
 }
+
+//TODO: add filter by price range, scent profile, sort by price(other sorting options tbd)
 
 export default ProductList;
