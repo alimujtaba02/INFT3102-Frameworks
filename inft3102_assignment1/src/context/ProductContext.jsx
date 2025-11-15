@@ -40,7 +40,7 @@ function ProductProvider({ children }) {
       filteredProducts,
       ALL_CATEGORY,
     }),
-    [products, category, categories],
+    [products, category, categories, filteredProducts],
   );
 
   return <ProductContext.Provider value={value}>{children}</ProductContext.Provider>;

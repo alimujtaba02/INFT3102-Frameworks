@@ -1,0 +1,238 @@
+import NextLink from 'next/link';
+import {
+  Badge,
+  Box,
+  Button,
+  Container,
+  Heading,
+  Image,
+  Separator,
+  SimpleGrid,
+  Stack,
+  Text,
+} from '@chakra-ui/react';
+import productData from '../../data/products.json';
+import { resolveProductImage } from '../../utils/productImages';
+
+function ProductDetailPage({ product }) {
+  if (!product) {
+    return (
+      <Container maxW="4xl" py={16} px={{ base: 6, md: 8 }}>
+        <Stack spacing={4} align="center">
+          <Heading fontFamily="'Playfair Display', serif" color="earth.500">
+            Product Not Found
+          </Heading>
+          <Button as={NextLink} href="/products" variant="outline" colorScheme="brand">
+            Back to Products
+          </Button>
+        </Stack>
+      </Container>
+    );
+  }
+
+  const {
+    name,
+    description,
+    longDescription,
+    price,
+    category,
+    stock,
+    specs = {},
+    image,
+    texture,
+    scentProfile,
+    keyIngredients = [],
+    notes = {},
+  } = product;
+
+  const displayPrice =
+    typeof price === 'number'
+      ? `$${price.toFixed(2)}`
+      : typeof price === 'string'
+      ? price
+      : '—';
+
+  const profileSpecs = [
+    { label: 'Texture', value: texture },
+    { label: 'Scent Profile', value: scentProfile },
+    {
+      label: 'Key Ingredients',
+      value: keyIngredients.length ? keyIngredients.join(', ') : undefined,
+    },
+  ].filter((detail) => Boolean(detail.value));
+
+  const noteDetails = [
+    { label: 'Top Notes', value: notes.top },
+    { label: 'Base Notes', value: notes.base },
+  ].filter((detail) => Boolean(detail.value));
+
+  const additionalSpecs = [];
+  if (specs.Weight) additionalSpecs.push({ label: 'Weight', value: specs.Weight });
+  if (specs.Dimensions) additionalSpecs.push({ label: 'Dimensions', value: specs.Dimensions });
+  if (!specs.Dimensions && specs.Volume)
+    additionalSpecs.push({ label: 'Volume', value: specs.Volume });
+  if (specs['Burn Time'])
+    additionalSpecs.push({ label: 'Burn Time', value: specs['Burn Time'] });
+  if (specs['Skin Type'])
+    additionalSpecs.push({ label: 'Skin Type', value: specs['Skin Type'] });
+
+  return (
+    <Box as="section" py={{ base: 12, md: 16 }}>
+      <Container maxW="6xl" px={{ base: 6, md: 8 }}>
+        <Button
+          as={NextLink}
+          href="/products"
+          variant="ghost"
+          color="brand.700"
+          mb={8}
+          leftIcon={<Box as="span" fontSize="lg">←</Box>}
+        >
+          Back to Products
+        </Button>
+
+        <SimpleGrid columns={{ base: 1, md: 2 }} gap={{ base: 10, md: 16 }} alignItems="start">
+          <Box bg="cream.200" borderRadius="xl" p={{ base: 6, md: 8 }} boxShadow="soft">
+            <Image
+              src={resolveProductImage(image)}
+              alt={name}
+              w="100%"
+              h="100%"
+              objectFit="cover"
+              borderRadius="lg"
+              bg="cream.100"
+            />
+          </Box>
+
+          <Stack spacing={6}>
+            <div>
+              <Heading fontFamily="'Playfair Display', serif" fontSize={{ base: '2xl', md: '3xl' }} color="earth.500">
+                {name}
+              </Heading>
+              <Text fontSize="lg" color="brand.700" fontWeight="bold" mt={2}>
+                {displayPrice}
+              </Text>
+            </div>
+
+            <Text color="earth.400" fontSize="md">
+              {longDescription || description}
+            </Text>
+
+            <Stack direction={{ base: 'column', sm: 'row' }} spacing={3}>
+              {category && (
+                <Badge bg="cream.300" color="earth.500" px={3} py={1} borderRadius="full">
+                  {category}
+                </Badge>
+              )}
+              {stock && (
+                <Badge bg="cream.300" color="earth.500" px={3} py={1} borderRadius="full">
+                  {stock}
+                </Badge>
+              )}
+            </Stack>
+
+            {(profileSpecs.length > 0 || noteDetails.length > 0 || additionalSpecs.length > 0) && (
+              <Stack spacing={4}>
+                <Separator borderColor="divider" />
+                <Heading fontSize="lg" color="earth.500" fontFamily="'Playfair Display', serif">
+                  Specifications
+                </Heading>
+
+                {(profileSpecs.length > 0 || noteDetails.length > 0) && (
+                  <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={4}>
+                    {profileSpecs.map(({ label, value }) => (
+                      <Box
+                        key={label}
+                        bg="cream.100"
+                        borderRadius="md"
+                        p={4}
+                        border="1px solid"
+                        borderColor="cream.300"
+                      >
+                        <Text fontSize="xs" textTransform="uppercase" letterSpacing="wider" color="subtle" mb={1}>
+                          {label}
+                        </Text>
+                        <Text color="earth.400" fontWeight="semibold">
+                          {value}
+                        </Text>
+                      </Box>
+                    ))}
+
+                    {noteDetails.length > 0 && (
+                      <Box
+                        bg="cream.100"
+                        borderRadius="md"
+                        p={4}
+                        border="1px solid"
+                        borderColor="cream.300"
+                      >
+                        <Text fontSize="xs" textTransform="uppercase" letterSpacing="wider" color="subtle" mb={3}>
+                          Notes
+                        </Text>
+                        <Stack spacing={1} color="earth.400" fontWeight="semibold">
+                          {noteDetails.map(({ label, value }) => (
+                            <Text key={label}>
+                              <Box as="span" fontWeight="medium" color="earth.500">{label}:</Box> {value}
+                            </Text>
+                          ))}
+                        </Stack>
+                      </Box>
+                    )}
+                  </SimpleGrid>
+                )}
+
+                {additionalSpecs.length > 0 && (
+                  <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={4}>
+                    {additionalSpecs.map(({ label, value }) => (
+                      <Box
+                        key={label}
+                        bg="cream.100"
+                        borderRadius="md"
+                        p={4}
+                        border="1px solid"
+                        borderColor="cream.300"
+                      >
+                        <Text fontSize="xs" textTransform="uppercase" letterSpacing="wider" color="subtle" mb={1}>
+                          {label}
+                        </Text>
+                        <Text color="earth.400" fontWeight="semibold">
+                          {value}
+                        </Text>
+                      </Box>
+                    ))}
+                  </SimpleGrid>
+                )}
+              </Stack>
+            )}
+          </Stack>
+        </SimpleGrid>
+      </Container>
+    </Box>
+  );
+}
+
+export async function getStaticPaths() {
+  const paths = productData.map((product) => ({
+    params: { id: product.id.toString() },
+  }));
+
+  return {
+    paths,
+    fallback: false,
+  };
+}
+
+export async function getStaticProps({ params }) {
+  const product = productData.find((item) => item.id.toString() === params.id);
+
+  if (!product) {
+    return { notFound: true };
+  }
+
+  return {
+    props: {
+      product,
+    },
+  };
+}
+
+export default ProductDetailPage;
