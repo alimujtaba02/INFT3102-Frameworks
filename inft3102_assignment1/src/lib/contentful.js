@@ -56,23 +56,38 @@ const mapProductEntry = (entry) => {
   };
 };
 
-export async function fetchProducts() {
+async function fetchEntryCollection(queryOverrides = {}) {
   if (!hasContentful) {
-    console.warn('Contentful credentials are missing. Returning an empty product list.');
-    return [];
+    console.warn('Contentful credentials are missing. Returning no products.');
+    return { items: [], total: 0 };
   }
 
   const query = {
     content_type: contentTypeId,
+    ...queryOverrides,
   };
 
-  if (PRODUCT_ID_FIELD) {
+  if (PRODUCT_ID_FIELD && !query.order) {
     query.order = [`fields.${PRODUCT_ID_FIELD}`];
   }
 
-  const entries = await client.getEntries(query);
+  const response = await client.getEntries(query);
+  return {
+    items: response.items.map(mapProductEntry).filter(Boolean),
+    total: response.total,
+  };
+}
 
-  return entries.items.map(mapProductEntry).filter(Boolean);
+export async function fetchProducts(options = {}) {
+  const { items } = await fetchEntryCollection(options);
+  return items;
+}
+
+export async function fetchProductsPage({ page = 1, pageSize = 10 } = {}) {
+  const safePage = Math.max(1, page);
+  const limit = Math.max(1, pageSize);
+  const skip = (safePage - 1) * limit;
+  return fetchEntryCollection({ limit, skip });
 }
 
 export async function fetchProductById(id) {
@@ -94,14 +109,12 @@ export async function fetchProductById(id) {
   }
 
   try {
-    const entries = await client.getEntries({
-      content_type: contentTypeId,
-      [`fields.${PRODUCT_ID_FIELD}`]: id,
+    const { items } = await fetchEntryCollection({
       limit: 1,
+      [`fields.${PRODUCT_ID_FIELD}`]: id,
     });
-
-    if (entries.items.length > 0) {
-      return mapProductEntry(entries.items[0]);
+    if (items.length > 0) {
+      return items[0];
     }
   } catch (error) {
     const isUnknownField =

@@ -6,12 +6,12 @@ import {
   Heading,
   Stack,
   Text,
-  useBreakpointValue,
 } from '@chakra-ui/react';
 import ProductList from '../../ui/ProductList';
-import { fetchProducts } from '../../lib/contentful';
+import { fetchProducts, fetchProductsPage } from '../../lib/contentful';
 
 const DEFAULT_PAGE = 1;
+const PAGE_SIZE = 10;
 
 function parsePageParam(param) {
   const value = Array.isArray(param) ? param[0] : param;
@@ -22,15 +22,8 @@ function parsePageParam(param) {
   return numeric;
 }
 
-function ProductsPage({ initialPage }) {
+function ProductsPage({ page, pageProducts, totalCount, pageSize = PAGE_SIZE }) {
   const router = useRouter();
-  const [page, setPage] = React.useState(initialPage ?? DEFAULT_PAGE);
-  const pageSize = useBreakpointValue({ base: 5, md: 10 }) ?? 10;
-
-  React.useEffect(() => {
-    if (!router.isReady) return;
-    setPage(parsePageParam(router.query.page));
-  }, [router.isReady, router.query.page]);
 
   const handlePageChange = React.useCallback(
     (nextPage) => {
@@ -54,17 +47,59 @@ function ProductsPage({ initialPage }) {
             </Text>
           </Stack>
 
-          <ProductList page={page} pageSize={pageSize} onPageChange={handlePageChange} />
+          <ProductList
+            products={pageProducts}
+            page={page}
+            pageSize={pageSize}
+            totalCount={totalCount}
+            onPageChange={handlePageChange}
+          />
         </Stack>
       </Container>
     </Box>
   );
 }
 
-export async function getServerSideProps({ params }) {
-  const initialPage = parsePageParam(params?.page);
-  const products = await fetchProducts();
-  return { props: { initialPage, initialProducts: products } };
+export async function getStaticPaths() {
+  const { total } = await fetchProductsPage({ page: 1, pageSize: PAGE_SIZE });
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const paths = Array.from({ length: totalPages }).map((_, index) => {
+    const pageNumber = index + 1;
+    if (pageNumber === 1) {
+      return { params: { page: [] } };
+    }
+    return { params: { page: [`${pageNumber}`] } };
+  });
+
+  return {
+    paths,
+    fallback: 'blocking',
+  };
+}
+
+export async function getStaticProps({ params }) {
+  const currentPage = parsePageParam(params?.page);
+  const { items: pageProducts, total } = await fetchProductsPage({
+    page: currentPage,
+    pageSize: PAGE_SIZE,
+  });
+
+  if (pageProducts.length === 0 && currentPage !== 1) {
+    return { notFound: true };
+  }
+
+  const initialProducts = await fetchProducts();
+
+  return {
+    props: {
+      page: currentPage,
+      pageProducts,
+      totalCount: total,
+      pageSize: PAGE_SIZE,
+      initialProducts,
+    },
+    revalidate: 60,
+  };
 }
 
 export default ProductsPage;

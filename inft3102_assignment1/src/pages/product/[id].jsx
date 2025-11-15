@@ -1,3 +1,4 @@
+import NextImage from 'next/image';
 import NextLink from 'next/link';
 import {
   Badge,
@@ -5,7 +6,6 @@ import {
   Button,
   Container,
   Heading,
-  Image,
   Separator,
   SimpleGrid,
   Stack,
@@ -91,15 +91,20 @@ function ProductDetailPage({ product }) {
         </Button>
 
         <SimpleGrid columns={{ base: 1, md: 2 }} gap={{ base: 10, md: 16 }} alignItems="start">
-          <Box bg="cream.200" borderRadius="xl" p={{ base: 6, md: 8 }} boxShadow="soft">
-            <Image
+          <Box
+            bg="cream.200"
+            borderRadius="xl"
+            p={{ base: 6, md: 8 }}
+            boxShadow="soft"
+            position="relative"
+            minH={{ base: '320px', md: '480px' }}
+          >
+            <NextImage
               src={resolveProductImage(image)}
               alt={name}
-              w="100%"
-              h="100%"
-              objectFit="cover"
-              borderRadius="lg"
-              bg="cream.100"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              style={{ objectFit: 'cover', borderRadius: '0.75rem' }}
             />
           </Box>
 

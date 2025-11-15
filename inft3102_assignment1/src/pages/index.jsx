@@ -1,11 +1,11 @@
 import NextLink from 'next/link';
+import NextImage from 'next/image';
 import React from 'react';
 import {
   Box,
   Button,
   Container,
   Heading,
-  Image,
   SimpleGrid,
   Stack,
   Text,
@@ -50,8 +50,22 @@ function Homepage() {
               </Button>
             </Stack>
 
-            <Box bg="cream.200" borderRadius="xl" overflow="hidden" boxShadow="soft" minH={{ base: '220px', md: '260px' }}>
-              <Image src={HERO_IMAGE} alt="Pure Essence showcase" w="100%" h="100%" objectFit="cover" />
+            <Box
+              bg="cream.200"
+              borderRadius="xl"
+              overflow="hidden"
+              boxShadow="soft"
+              minH={{ base: '220px', md: '260px' }}
+              position="relative"
+            >
+              <NextImage
+                src={HERO_IMAGE}
+                alt="Pure Essence showcase"
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                style={{ objectFit: 'cover' }}
+              />
             </Box>
           </SimpleGrid>
 
