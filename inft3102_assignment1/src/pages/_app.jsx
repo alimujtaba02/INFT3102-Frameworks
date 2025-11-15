@@ -6,9 +6,11 @@ import { ProductProvider } from '../context/ProductContext.jsx';
 import system from '../theme';
 
 function App({ Component, pageProps }) {
+  const initialProducts = pageProps.initialProducts ?? [];
+
   return (
     <ChakraProvider value={system}>
-      <ProductProvider>
+      <ProductProvider initialProducts={initialProducts}>
         <Flex direction="column" minH="100vh" bg="background">
           <Header title="Pure Essence" />
           <Box as="main" flex="1">

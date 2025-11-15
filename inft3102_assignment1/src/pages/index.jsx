@@ -12,6 +12,7 @@ import {
 } from '@chakra-ui/react';
 import ProductCard from '../ui/ProductCard';
 import { useProducts } from '../context/ProductContext.jsx';
+import { fetchProducts } from '../lib/contentful';
 
 const HERO_IMAGE = '/images/LandingPageGraphic.png';
 
@@ -71,3 +72,13 @@ function Homepage() {
 }
 
 export default Homepage;
+
+export async function getStaticProps() {
+  const products = await fetchProducts();
+  return {
+    props: {
+      initialProducts: products,
+    },
+    revalidate: 60,
+  };
+}

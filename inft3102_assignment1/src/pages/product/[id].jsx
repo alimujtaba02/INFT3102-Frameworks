@@ -11,8 +11,8 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react';
-import productData from '../../data/products.json';
 import { resolveProductImage } from '../../utils/productImages';
+import { fetchProductById, fetchProducts } from '../../lib/contentful';
 
 function ProductDetailPage({ product }) {
   if (!product) {
@@ -211,18 +211,22 @@ function ProductDetailPage({ product }) {
 }
 
 export async function getStaticPaths() {
-  const paths = productData.map((product) => ({
+  const products = await fetchProducts();
+  const paths = products.map((product) => ({
     params: { id: product.id.toString() },
   }));
 
   return {
     paths,
-    fallback: false,
+    fallback: 'blocking',
   };
 }
 
 export async function getStaticProps({ params }) {
-  const product = productData.find((item) => item.id.toString() === params.id);
+  const [product, initialProducts] = await Promise.all([
+    fetchProductById(params.id),
+    fetchProducts(),
+  ]);
 
   if (!product) {
     return { notFound: true };
@@ -231,7 +235,9 @@ export async function getStaticProps({ params }) {
   return {
     props: {
       product,
+      initialProducts,
     },
+    revalidate: 60,
   };
 }
 

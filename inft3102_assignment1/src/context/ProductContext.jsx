@@ -1,14 +1,16 @@
 import React from 'react';
-import productData from '../data/products.json';
-
 const ALL_CATEGORY = 'ALL';
 const ProductContext = React.createContext(null);
 
-function ProductProvider({ children }) {
-  // store the master product list so future features can swap in an API response
-  const [products, setProducts] = React.useState(() => productData ?? []);
+function ProductProvider({ children, initialProducts = [] }) {
+  // store the master product list sourced from server data (Contentful or fallback JSON)
+  const [products, setProducts] = React.useState(() => initialProducts ?? []);
   // keep track of the active catalogue filters; starting with category
   const [category, setCategory] = React.useState(ALL_CATEGORY);
+
+  React.useEffect(() => {
+    setProducts(initialProducts ?? []);
+  }, [initialProducts]);
 
   const categories = React.useMemo(() => {
     const unique = new Set();

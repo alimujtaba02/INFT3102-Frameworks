@@ -9,6 +9,7 @@ import {
   useBreakpointValue,
 } from '@chakra-ui/react';
 import ProductList from '../../ui/ProductList';
+import { fetchProducts } from '../../lib/contentful';
 
 const DEFAULT_PAGE = 1;
 
@@ -62,7 +63,8 @@ function ProductsPage({ initialPage }) {
 
 export async function getServerSideProps({ params }) {
   const initialPage = parsePageParam(params?.page);
-  return { props: { initialPage } };
+  const products = await fetchProducts();
+  return { props: { initialPage, initialProducts: products } };
 }
 
 export default ProductsPage;

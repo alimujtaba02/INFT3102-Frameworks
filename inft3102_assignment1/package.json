@@ -13,6 +13,7 @@
     "@chakra-ui/theme-utils": "^2.0.21",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "contentful": "^11.8.13",
     "framer-motion": "^12.23.22",
     "next": "^16.0.2",
     "react": "^19.2.0",
