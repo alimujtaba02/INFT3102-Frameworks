@@ -2,7 +2,6 @@ import React from 'react';
 import { Box, Container, Flex, Heading, Image } from '@chakra-ui/react';
 //going to render the navbar here for aesthetics
 import NavBar from './NavBar';
-import logo from '../assets/logo.png';
 
 
 // building a header using the theme, a logo, and a title
@@ -13,7 +12,7 @@ function Header({ title }) {
                 <Flex align="center" justify="space-between">
                     {/* Logo and BrandName*/}
                     <Flex align="center" gap={3}>
-                        <Image src={logo} alt="The Pure Essence logo" boxSize="42px" />
+                        <Image src="/images/logo.png" alt="The Pure Essence logo" boxSize="42px" />
                         <Heading fontSize={{ base: 'lg', md: 'xl' }} fontWeight="semibold" color="brand.700" letterSpacing="widest" textTransform="capitalize">
                             {title}
                         </Heading>

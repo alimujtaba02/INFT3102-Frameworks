@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import NextLink from 'next/link';
 import {
   Button,
   Card,
@@ -45,7 +45,7 @@ function ProductCard({ product }) {
       transition="all 0.2s ease"
       _hover={{ transform: 'translateY(-4px)', boxShadow: '0 16px 32px rgba(60, 42, 16, 0.16)' }}
     >
-    {/*todo: get GPT to generate a placeholder image */}
+    
       <Image
         src={cardImage}
         alt={name}
@@ -72,8 +72,8 @@ function ProductCard({ product }) {
 
         <Card.Footer px={{ base: 5, md: 6 }} pb={5} pt={0}>
           <Button
-            as={RouterLink}
-            to={`/product/${id}`}
+            as={NextLink}
+            href={`/product/${id}`}
             bg="brand.600"
             color="white"
             size="sm"
