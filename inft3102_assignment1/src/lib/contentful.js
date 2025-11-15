@@ -44,6 +44,7 @@ const mapProductEntry = (entry) => {
     name: fields.name ?? 'Untitled Product',
     price: typeof fields.price === 'number' ? fields.price : Number(fields.price) || 0,
     image: normalizeAssetUrl(fields.image) ?? fields.imageUrl ?? null,
+    author: fields.author ?? '',
     description: fields.description ?? '',
     longDescription: fields.longDescription ?? '',
     category: fields.category ?? 'General',

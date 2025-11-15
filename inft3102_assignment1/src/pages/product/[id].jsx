@@ -32,6 +32,7 @@ function ProductDetailPage({ product }) {
 
   const {
     name,
+    author,
     description,
     longDescription,
     price,
@@ -116,6 +117,16 @@ function ProductDetailPage({ product }) {
               <Text fontSize="lg" color="brand.700" fontWeight="bold" mt={2}>
                 {displayPrice}
               </Text>
+              {author && (
+                <Box mt={3}>
+                  <Text fontSize="xs" textTransform="uppercase" letterSpacing="wider" color="subtle">
+                    Vendor
+                  </Text>
+                  <Text fontWeight="semibold" color="earth.500">
+                    {author}
+                  </Text>
+                </Box>
+              )}
             </div>
 
             <Text color="earth.400" fontSize="md">
