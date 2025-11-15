@@ -1,9 +1,9 @@
 import { createClient } from 'contentful';
-import fallbackProducts from '../data/products.json';
 
 const SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
 const ACCESS_TOKEN = process.env.CONTENTFUL_DELIVERY_TOKEN;
 const ENVIRONMENT = process.env.CONTENTFUL_ENVIRONMENT || 'master';
+const PRODUCT_ID_FIELD = process.env.CONTENTFUL_PRODUCT_ID_FIELD || 'productId';
 
 const contentTypeId = process.env.CONTENTFUL_PRODUCT_CONTENT_TYPE || 'product';
 
@@ -25,11 +25,19 @@ const normalizeAssetUrl = (asset) => {
   return fileUrl.startsWith('http') ? fileUrl : `https:${fileUrl}`;
 };
 
+const resolveProductId = (entry) => {
+  const fields = entry?.fields ?? {};
+  if (PRODUCT_ID_FIELD && fields[PRODUCT_ID_FIELD]) {
+    return String(fields[PRODUCT_ID_FIELD]);
+  }
+  return entry?.sys?.id ? String(entry.sys.id) : undefined;
+};
+
 const mapProductEntry = (entry) => {
   const fields = entry?.fields;
   if (!fields) return null;
 
-  const id = String(fields.productId ?? entry.sys.id);
+  const id = resolveProductId(entry);
 
   return {
     id,
@@ -50,13 +58,19 @@ const mapProductEntry = (entry) => {
 
 export async function fetchProducts() {
   if (!hasContentful) {
-    return fallbackProducts;
+    console.warn('Contentful credentials are missing. Returning an empty product list.');
+    return [];
   }
 
-  const entries = await client.getEntries({
+  const query = {
     content_type: contentTypeId,
-    order: ['fields.name'],
-  });
+  };
+
+  if (PRODUCT_ID_FIELD) {
+    query.order = [`fields.${PRODUCT_ID_FIELD}`];
+  }
+
+  const entries = await client.getEntries(query);
 
   return entries.items.map(mapProductEntry).filter(Boolean);
 }
@@ -65,20 +79,44 @@ export async function fetchProductById(id) {
   if (!id) return null;
 
   if (!hasContentful) {
-    return fallbackProducts.find((product) => String(product.id) === String(id)) ?? null;
+    console.warn('Contentful credentials are missing. Unable to fetch product.');
+    return null;
   }
 
-  const entries = await client.getEntries({
-    content_type: contentTypeId,
-    'fields.productId': id,
-    limit: 1,
-  });
-
-  if (entries.items.length > 0) {
-    return mapProductEntry(entries.items[0]);
+  if (!PRODUCT_ID_FIELD) {
+    try {
+      const entry = await client.getEntry(id);
+      return mapProductEntry(entry);
+    } catch (error) {
+      console.warn(`Contentful entry not found for id "${id}"`, error.message);
+      return null;
+    }
   }
 
-  // fallback: try fetching by entry ID
+  try {
+    const entries = await client.getEntries({
+      content_type: contentTypeId,
+      [`fields.${PRODUCT_ID_FIELD}`]: id,
+      limit: 1,
+    });
+
+    if (entries.items.length > 0) {
+      return mapProductEntry(entries.items[0]);
+    }
+  } catch (error) {
+    const isUnknownField =
+      error?.response?.status === 422 ||
+      error?.message?.toLowerCase().includes('unknown field');
+    if (isUnknownField) {
+      console.warn(
+        `Contentful field "${PRODUCT_ID_FIELD}" not found. Falling back to entry ID lookup.`,
+      );
+    } else {
+      console.error(`Failed to query Contentful by field "${PRODUCT_ID_FIELD}"`, error);
+      throw error;
+    }
+  }
+
   try {
     const entry = await client.getEntry(id);
     return mapProductEntry(entry);
