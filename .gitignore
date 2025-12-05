@@ -1,0 +1,31 @@
+# Node dependencies
+node_modules/
+
+# Build outputs
+.next/
+out/
+.turbo/
+dist/
+dist-ssr/
+
+# Environment & config
+.env*
+.vercel/
+
+# Logs
+logs/
+*.log
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Project artifacts
+Assignment1-Checklist.pdf
+Demo-A1.mp4
+INFT2200.Assignment4.SALRPT.pages
+Mockup- storefront.png
+Assignment2- Demo.mp4
