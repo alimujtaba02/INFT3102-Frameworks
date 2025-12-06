@@ -83,7 +83,30 @@ export default async function handler(req, res) {
       if (!user) {
         return res.status(401).json({ error: "Unauthorized" });
       }
-      //delete logic here (placeholder)
+      const managementEnvironment = await getManagementEnvironment();
+      const entry = await managementEnvironment.getEntry(id);
+      const authorEmail = entry.fields.author["en-US"];
+      const isAdmin = user.role === "admin";
+      const isAuthor = authorEmail === user.email;
+
+      if (!isAuthor && !isAdmin) {
+        return res
+          .status(403)
+          .json({
+            error:
+              "Forbidden: You do not have permission to delete this product",
+          });
+      }
+      try{
+        await entry.unpublish();
+      }
+      catch (e){
+        console.warn("Entry was not published, skipping unpublish step.");
+      }
+      finally{
+        await entry.delete();
+      }
+      
 
       return res.status(200).json({ message: "Product deleted (placeholder)" });
     }
