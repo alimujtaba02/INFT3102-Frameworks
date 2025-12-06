@@ -2,8 +2,12 @@ import { NextResponse } from "next/server";
 import { verifyToken } from "./lib/auth";
 
 export function proxy(req) {
+    const {pathname} = req.nextUrl;
     const method = req.method;
 
+    if (pathname === "/api/auth/login" || pathname === "/api/auth/logout") {
+        return NextResponse.next();
+    }
   
     if (method === "GET") {
         return NextResponse.next();
@@ -12,7 +16,7 @@ export function proxy(req) {
     const user = verifyToken({ headers: { cookie: cookieHeader } });
 
     if (!user) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        return NextResponse.json({ error: "User permissions do not allow this action" }, { status: 403 });
     }
 
     
