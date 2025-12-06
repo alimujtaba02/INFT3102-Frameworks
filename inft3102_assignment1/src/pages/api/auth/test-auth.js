@@ -1,4 +1,4 @@
-import { verifyToken } from "@/lib/auth";
+import { verifyToken } from '../../../lib/auth';
 
 export default function handler(req, res) {
     const user = verifyToken(req);

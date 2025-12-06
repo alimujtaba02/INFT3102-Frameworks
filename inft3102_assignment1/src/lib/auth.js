@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-export function verfiyToken(req) {
+export function verifyToken(req) {
     const cookieHeader = req.headers.cookie;
     if (!cookieHeader) {
         return null;
