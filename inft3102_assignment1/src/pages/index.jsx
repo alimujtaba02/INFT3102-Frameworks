@@ -12,7 +12,7 @@ import {
 } from '@chakra-ui/react';
 import ProductCard from '../ui/ProductCard';
 import { useProducts } from '../context/ProductContext.jsx';
-import { fetchProducts } from '../lib/contentful';
+import { fetchProducts } from '../lib/contentfulDelivery.js';
 
 const HERO_IMAGE = '/images/LandingPageGraphic.png';
 

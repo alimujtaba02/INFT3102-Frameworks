@@ -1,4 +1,4 @@
-import { fetchProductById } from "../../../lib/contentful";
+import { fetchProductById } from "../../../lib/contentfulDelivery";
 import { verifyToken } from "../../../lib/auth";
 
 
@@ -18,7 +18,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ product });
     }
 
-    // ------------------- PUT -------------------
     if (method === "PUT") {
       const user = verifyToken(req);
 
@@ -30,7 +29,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ message: "Product updated (placeholder)" });
     }
 
-    // ------------------- DELETE -------------------
+    
     if (method === "DELETE") {
       const user = verifyToken(req);
 
@@ -43,7 +42,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ message: "Product deleted (placeholder)" });
     }
 
-    // ------------------- METHOD NOT ALLOWED -------------------
+    
     res.setHeader("Allow", ["GET", "PUT", "DELETE"]);
     return res.status(405).json({ error: "Method Not Allowed" });
 

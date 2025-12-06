@@ -12,7 +12,7 @@ import {
   Text,
 } from '@chakra-ui/react';
 import { resolveProductImage } from '../../utils/productImages';
-import { fetchProductById, fetchProducts } from '../../lib/contentful';
+import { fetchProductById, fetchProducts } from '../../lib/contentfulDelivery';
 
 function ProductDetailPage({ product }) {
   if (!product) {

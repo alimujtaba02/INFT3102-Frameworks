@@ -8,7 +8,7 @@ import {
   Text,
 } from '@chakra-ui/react';
 import ProductList from '../../ui/ProductList';
-import { fetchProducts, fetchProductsPage } from '../../lib/contentful';
+import { fetchProducts, fetchProductsPage } from '../../lib/contentfulDelivery.js';
 
 const DEFAULT_PAGE = 1;
 const PAGE_SIZE = 10;
