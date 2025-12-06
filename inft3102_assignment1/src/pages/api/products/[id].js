@@ -1,5 +1,6 @@
 import { fetchProductById } from "../../../lib/contentfulDelivery";
 import { verifyToken } from "../../../lib/auth";
+import { getManagementEnvironment } from "../../../lib/contentfulManagement";
 
 export default async function handler(req, res) {
   const { id } = req.query;
@@ -108,7 +109,7 @@ export default async function handler(req, res) {
       }
       
 
-      return res.status(200).json({ message: "Product deleted (placeholder)" });
+      return res.status(200).json({ message: "Product deleted" });
     }
 
     res.setHeader("Allow", ["GET", "PUT", "DELETE"]);
