@@ -16,7 +16,7 @@ export function proxy(req) {
     const user = verifyToken({ headers: { cookie: cookieHeader } });
 
     if (!user) {
-        return NextResponse.json({ error: "User permissions do not allow this action" }, { status: 403 });
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     
