@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Button, HStack, Input, InputGroup, Text, VisuallyHidden } from '@chakra-ui/react';
+import { Box, Button, HStack, Input, InputGroup, Stack, Text, VisuallyHidden } from '@chakra-ui/react';
 import { UseAuth } from '../context/AuthContext.jsx';
 
 function LoginForm() {
@@ -26,55 +26,63 @@ function LoginForm() {
     <Box
       as={isLoggedIn ? 'div' : 'form'}
       onSubmit={isLoggedIn ? undefined : handleSubmit}
-      bg="cream.100"
-      border="1px solid"
-      borderColor="cream.300"
-      borderRadius="lg"
-      px={3}
-      py={2}
-      boxShadow="sm"
+      bg={{ base: 'transparent', md: 'cream.100' }}
+      border={{ base: 'none', md: '1px solid' }}
+      borderColor={{ base: 'transparent', md: 'cream.300' }}
+      borderRadius={{ base: 'none', md: 'lg' }}
+      px={{ base: 2, md: 3 }}
+      py={{ base: 1, md: 2 }}
+      boxShadow={{ base: 'none', md: 'sm' }}
+      width={{ base: '100%', md: 'auto' }}
     >
-      <HStack spacing={2} align="center">
+      <Stack
+        direction={{ base: 'column', md: 'row' }}
+        spacing={{ base: 2, md: 2 }}
+        align={{ base: 'stretch', md: 'center' }}
+      >
         {!isLoggedIn && (
           <>
             <VisuallyHidden as="label" htmlFor="navbar-email">
               Email
             </VisuallyHidden>
-            <InputGroup maxW="150px">
+            <InputGroup>
               <Input
                 id="navbar-email"
                 type="email"
-                size="xs"
+                size={{ base: 'sm', md: 'sm' }}
                 placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 isDisabled={loading}
                 bg="white"
+                borderRadius="md"
               />
             </InputGroup>
 
             <VisuallyHidden as="label" htmlFor="navbar-password">
               Password
             </VisuallyHidden>
-            <InputGroup maxW="130px">
+            <InputGroup>
               <Input
                 id="navbar-password"
                 type="password"
-                size="xs"
+                size={{ base: 'sm', md: 'sm' }}
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 isDisabled={loading}
                 bg="white"
+                borderRadius="md"
               />
             </InputGroup>
 
             <Button
               type="submit"
-              size="xs"
+              size={{ base: 'sm', md: 'sm' }}
               colorScheme="brand"
               variant="solid"
               isDisabled={loading}
+              width={{ base: '100%', md: 'auto' }}
             >
               Login
             </Button>
@@ -82,29 +90,30 @@ function LoginForm() {
         )}
 
         {isLoggedIn && (
-          <HStack spacing={2} align="center">
-            <Text fontSize="sm" color="earth.500">
+          <HStack spacing={2} align="center" flexWrap="wrap">
+            <Text fontSize={{ base: 'xs', md: 'sm' }} color="earth.500">
               Signed in
             </Text>
             <Button
-              size="xs"
+              size={{ base: 'xs', md: 'sm' }}
               colorScheme="brand"
               variant="outline"
               onClick={handleLogout}
               isDisabled={loading}
+              width={{ base: '100%', md: 'auto' }}
             >
               Logout
             </Button>
           </HStack>
         )}
-      </HStack>
+      </Stack>
 
       {!isLoggedIn && status && (
         <Box
           mt={2}
-          px={2}
-          py={1}
-          fontSize="xs"
+          px={{ base: 2, md: 3 }}
+          py={{ base: 1, md: 2 }}
+          fontSize={{ base: 'xs', md: 'sm' }}
           borderRadius="md"
           border="1px solid"
           borderColor={status === 'success' ? 'brand.400' : 'red.200'}

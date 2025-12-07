@@ -134,32 +134,36 @@ function ProductDetailPage({ product }) {
             border="1px solid"
             borderColor="cream.300"
             borderRadius="lg"
-            p={3}
-            alignItems="center"
+            p={{ base: 3, md: 4 }}
+            alignItems={{ base: 'stretch', sm: 'center' }}
             boxShadow="sm"
           >
-            <Text fontSize="sm" color="earth.500" fontWeight="semibold">
+            <Text fontSize={{ base: 'sm', md: 'md' }} color="earth.500" fontWeight="semibold">
               Manage listing
             </Text>
-            <Button
-              size="sm"
-              colorScheme="brand"
-              variant="solid"
-              onClick={handleEdit}
-              leftIcon={<FiEdit />}
-            >
-              Edit
-            </Button>
-            <Button
-              size="sm"
-              colorScheme="red"
-              variant="ghost"
-              onClick={handleDelete}
-              leftIcon={<FiTrash2 />}
-              _hover={{ bg: 'red.50', color: 'red.600' }}
-            >
-              Delete
-            </Button>
+            <Stack direction={{ base: 'column', sm: 'row' }} spacing={2} flex="1" justify="flex-end">
+              <Button
+                size={{ base: 'sm', md: 'sm' }}
+                colorScheme="brand"
+                variant="solid"
+                onClick={handleEdit}
+                leftIcon={<FiEdit />}
+                width={{ base: 'full', sm: 'auto' }}
+              >
+                Edit
+              </Button>
+              <Button
+                size={{ base: 'sm', md: 'sm' }}
+                colorScheme="red"
+                variant="ghost"
+                onClick={handleDelete}
+                leftIcon={<FiTrash2 />}
+                _hover={{ bg: 'red.50', color: 'red.600' }}
+                width={{ base: 'full', sm: 'auto' }}
+              >
+                Delete
+              </Button>
+            </Stack>
             {actionMessage && (
               <Text fontSize="sm" color="earth.500">
                 {actionMessage}
