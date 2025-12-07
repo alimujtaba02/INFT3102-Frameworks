@@ -3,7 +3,7 @@ import { Box, Flex, ChakraProvider } from '@chakra-ui/react';
 import Footer from '../ui/Footer';
 import Header from '../ui/Header';
 import { ProductProvider } from '../context/ProductContext.jsx';
-import {useAuth} from "../context/AuthContext.jsx";
+import {UseAuth} from "../context/AuthContext.jsx";
 import system from '../theme';
 
 function App({ Component, pageProps }) {
