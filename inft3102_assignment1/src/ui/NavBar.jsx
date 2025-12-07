@@ -2,6 +2,7 @@ import React from 'react';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import { HStack, Link as ChakraLink } from '@chakra-ui/react';
+import LoginForm from './LoginForm.jsx';
 
 // implementing chakra styling
 function NavBar() {
@@ -24,9 +25,10 @@ function NavBar() {
   };
 
   return (
-    <HStack as="nav" spacing={{ base: 6, md: 10 }} align="center">
+    <HStack as="nav" spacing={{ base: 4, md: 6 }} align="center">
       <NavItem href="/" styles={linkStyles('/')} label="Home" />
       <NavItem href="/products" styles={linkStyles('/products')} label="Products" />
+      <LoginForm />
     </HStack>
   );
 }
