@@ -93,6 +93,8 @@ function ProductDetailPage({ product }) {
 
   async function handleDelete() {
     setActionMessage(null);
+    const confirmed = typeof window === 'undefined' ? true : window.confirm('Delete this product?');
+    if (!confirmed) return;
     try {
       const res = await fetch(`/api/products/${product.id}`, { method: 'DELETE' });
       if (res.ok) {
@@ -109,7 +111,7 @@ function ProductDetailPage({ product }) {
 
   function handleEdit() {
     setActionMessage(null);
-    router.push(`/products/${product.id}/edit`);
+    router.push(`/dashboard/edit/${product.id}`);
   }
 
   return (

@@ -35,11 +35,11 @@ function EditProductPage() {
           const { name, price, description, longDescription, category, stock, author } = data.product;
           setForm({
             name: name || '',
-            price: price || '',
+            price: price ?? '',
             description: description || '',
             longDescription: longDescription || '',
             category: category || '',
-            stock: stock || '',
+            stock: stock ?? '',
             author: author || '',
           });
         } else {
@@ -142,12 +142,18 @@ function EditProductPage() {
             boxShadow="sm"
           >
             <Stack spacing={4}>
-              <Field label="Name">
+              <Field label="Title">
                 <Input name="name" value={form.name} onChange={handleChange} />
               </Field>
 
               <Field label="Price">
-                <Input name="price" value={form.price} onChange={handleChange} />
+                <Input
+                  name="price"
+                  type="number"
+                  step="0.01"
+                  value={form.price}
+                  onChange={handleChange}
+                />
               </Field>
 
               <Field label="Description">
@@ -186,6 +192,10 @@ function EditProductPage() {
 
               <Field label="Stock">
                 <Input name="stock" value={form.stock} onChange={handleChange} />
+              </Field>
+
+              <Field label="Author">
+                <Input value={form.author || ''} isReadOnly />
               </Field>
 
               <Button
