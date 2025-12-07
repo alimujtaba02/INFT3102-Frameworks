@@ -27,9 +27,9 @@ export default async function handler(req, res) {
       //update logic here (placeholder)
       const managementEnvironment = await getManagementEnvironment();
       const entry = await managementEnvironment.getEntry(id);
-      const authorEmail = entry.fields.author["en-US"];
+      const authorEmail = entry.fields?.author?.["en-US"] || null;
       const isAdmin = user.role === "admin";
-      const isAuthor = authorEmail === user.email;
+      const isAuthor = authorEmail && user.email && authorEmail.toLowerCase() === user.email.toLowerCase();
 
       if (!isAuthor && !isAdmin) {
         return res
@@ -71,8 +71,10 @@ export default async function handler(req, res) {
         entry.fields.stock["en-US"] = newStock;
       }
 
-      await entry.update();
-      await entry.publish();
+      // update returns a new entry object with an incremented version;
+      // use that instance to publish to avoid version conflicts
+      const updatedEntry = await entry.update();
+      await updatedEntry.publish();
 
       return res.status(200).json({ message: "Product updated" });
     }
@@ -86,9 +88,9 @@ export default async function handler(req, res) {
       }
       const managementEnvironment = await getManagementEnvironment();
       const entry = await managementEnvironment.getEntry(id);
-      const authorEmail = entry.fields.author["en-US"];
+      const authorEmail = entry.fields?.author?.["en-US"] || null;
       const isAdmin = user.role === "admin";
-      const isAuthor = authorEmail === user.email;
+      const isAuthor = authorEmail && user.email && authorEmail.toLowerCase() === user.email.toLowerCase();
 
       if (!isAuthor && !isAdmin) {
         return res
