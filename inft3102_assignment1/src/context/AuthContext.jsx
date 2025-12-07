@@ -77,7 +77,7 @@ function AuthProvider({ children }) {
 }
 
 // Hook to use Auth context
-export function useAuth() {
+export function UseAuth() {
     return useContext(AuthContext);
 }
 
