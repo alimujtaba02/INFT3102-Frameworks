@@ -36,6 +36,7 @@ function AuthProvider({ children }) {
             const data = await res.json();
 
             if (!res.ok) {
+                setUser(null);
                 return { success: false, error: data.error };
             }
 
@@ -43,14 +44,16 @@ function AuthProvider({ children }) {
             const meRes = await fetch('/api/auth/me');
             const meData = await meRes.json();
 
-            if (meRes.ok) {
+            if (meRes.ok && meData.user) {
                 setUser(meData.user);
                 return { success: true };
             } else {
+                setUser(null);
                 return { success: false, error: "Failed to load user data" };
             }
 
         } catch (err) {
+            setUser(null);
             return { success: false, error: "Something went wrong" };
         }
     }
