@@ -50,6 +50,8 @@ function DashboardPage() {
 
   async function handleDelete(id) {
     setActionMessage(null);
+    const confirmed = typeof window === 'undefined' ? true : window.confirm('Delete this product?');
+    if (!confirmed) return;
     try {
       const res = await fetch(`/api/products/${id}`, { method: 'DELETE' });
       if (res.ok) {
@@ -65,7 +67,7 @@ function DashboardPage() {
   }
 
   function handleEdit(id) {
-    router.push(`/products/${id}/edit`);
+    router.push(`/dashboard/edit/${id}`);
   }
 
   const isAdmin = user && user.role === 'admin';

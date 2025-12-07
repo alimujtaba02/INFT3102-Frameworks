@@ -1,6 +1,11 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-const AuthContext = createContext(null);
+const AuthContext = createContext({
+    user: null,
+    loading: true,
+    login: async () => ({ success: false, error: "Auth not initialized" }),
+    logout: async () => {},
+});
 
 function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
@@ -46,6 +51,10 @@ function AuthProvider({ children }) {
 
             if (meRes.ok && meData.user) {
                 setUser(meData.user);
+                // redirect after login
+                if (typeof window !== 'undefined') {
+                    window.location.href = '/';
+                }
                 return { success: true };
             } else {
                 setUser(null);
@@ -64,6 +73,9 @@ function AuthProvider({ children }) {
             const res = await fetch('/api/auth/logout', { method: 'POST' });
             if (res.ok) {
                 setUser(null);
+                if (typeof window !== 'undefined') {
+                    window.location.href = '/';
+                }
             } else {
                 console.error('Failed to logout');
             }
@@ -81,7 +93,12 @@ function AuthProvider({ children }) {
 
 // Hook to use Auth context
 export function UseAuth() {
-    return useContext(AuthContext);
+    return useContext(AuthContext) || {
+        user: null,
+        loading: true,
+        login: async () => ({ success: false, error: "Auth not initialized" }),
+        logout: async () => {},
+    };
 }
 
 export default AuthProvider;
