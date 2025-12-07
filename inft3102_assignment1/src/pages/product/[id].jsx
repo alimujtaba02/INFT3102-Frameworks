@@ -85,10 +85,11 @@ function ProductDetailPage({ product }) {
   if (specs['Skin Type'])
     additionalSpecs.push({ label: 'Skin Type', value: specs['Skin Type'] });
 
-  const canManage =
+  const canEdit =
     user &&
     (user.role === 'admin' ||
       (product.author && user.email && product.author.toLowerCase() === user.email.toLowerCase()));
+  const canDelete = user && user.role === 'admin';
 
   async function handleDelete() {
     setActionMessage(null);
@@ -125,7 +126,7 @@ function ProductDetailPage({ product }) {
           Back to Products
         </Button>
 
-        {canManage && (
+        {(canEdit || canDelete) && (
           <Stack
             direction={{ base: 'column', sm: 'row' }}
             spacing={3}
@@ -142,27 +143,31 @@ function ProductDetailPage({ product }) {
               Manage listing
             </Text>
             <Stack direction={{ base: 'column', sm: 'row' }} spacing={2} flex="1" justify="flex-end">
-              <Button
-                size={{ base: 'sm', md: 'sm' }}
-                colorScheme="brand"
-                variant="solid"
-                onClick={handleEdit}
-                leftIcon={<FiEdit />}
-                width={{ base: 'full', sm: 'auto' }}
-              >
-                Edit
-              </Button>
-              <Button
-                size={{ base: 'sm', md: 'sm' }}
-                colorScheme="red"
-                variant="ghost"
-                onClick={handleDelete}
-                leftIcon={<FiTrash2 />}
-                _hover={{ bg: 'red.50', color: 'red.600' }}
-                width={{ base: 'full', sm: 'auto' }}
-              >
-                Delete
-              </Button>
+              {canEdit && (
+                <Button
+                  size={{ base: 'sm', md: 'sm' }}
+                  colorScheme="brand"
+                  variant="solid"
+                  onClick={handleEdit}
+                  leftIcon={<FiEdit />}
+                  width={{ base: 'full', sm: 'auto' }}
+                >
+                  Edit
+                </Button>
+              )}
+              {canDelete && (
+                <Button
+                  size={{ base: 'sm', md: 'sm' }}
+                  colorScheme="red"
+                  variant="ghost"
+                  onClick={handleDelete}
+                  leftIcon={<FiTrash2 />}
+                  _hover={{ bg: 'red.50', color: 'red.600' }}
+                  width={{ base: 'full', sm: 'auto' }}
+                >
+                  Delete
+                </Button>
+              )}
             </Stack>
             {actionMessage && (
               <Text fontSize="sm" color="earth.500">

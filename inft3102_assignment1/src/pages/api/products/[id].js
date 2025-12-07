@@ -88,16 +88,14 @@ export default async function handler(req, res) {
       }
       const managementEnvironment = await getManagementEnvironment();
       const entry = await managementEnvironment.getEntry(id);
-      const authorEmail = entry.fields?.author?.["en-US"] || null;
       const isAdmin = user.role === "admin";
-      const isAuthor = authorEmail && user.email && authorEmail.toLowerCase() === user.email.toLowerCase();
 
-      if (!isAuthor && !isAdmin) {
+      if (!isAdmin) {
         return res
           .status(403)
           .json({
             error:
-              "Forbidden: You do not have permission to delete this product",
+              "Forbidden: Only admins can delete products",
           });
       }
       try{
