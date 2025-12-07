@@ -1,5 +1,7 @@
 import NextImage from 'next/image';
 import NextLink from 'next/link';
+import { useState } from 'react';
+import { useRouter } from 'next/router';
 import {
   Badge,
   Box,
@@ -11,10 +13,16 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react';
+import { FiEdit, FiTrash2 } from 'react-icons/fi';
 import { resolveProductImage } from '../../utils/productImages';
 import { fetchProductById, fetchProducts } from '../../lib/contentfulDelivery';
+import { UseAuth } from '../../context/AuthContext.jsx';
 
 function ProductDetailPage({ product }) {
+  const { user } = UseAuth();
+  const router = useRouter();
+  const [actionMessage, setActionMessage] = useState(null);
+
   if (!product) {
     return (
       <Container maxW="4xl" py={16} px={{ base: 6, md: 8 }}>
@@ -77,6 +85,32 @@ function ProductDetailPage({ product }) {
   if (specs['Skin Type'])
     additionalSpecs.push({ label: 'Skin Type', value: specs['Skin Type'] });
 
+  const canManage =
+    user &&
+    (user.role === 'admin' ||
+      (product.author && user.email && product.author.toLowerCase() === user.email.toLowerCase()));
+
+  async function handleDelete() {
+    setActionMessage(null);
+    try {
+      const res = await fetch(`/api/products/${product.id}`, { method: 'DELETE' });
+      if (res.ok) {
+        setActionMessage('Deleted');
+        router.push('/products');
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setActionMessage(data.error || 'Delete failed');
+      }
+    } catch (error) {
+      setActionMessage('Delete failed');
+    }
+  }
+
+  function handleEdit() {
+    setActionMessage(null);
+    router.push(`/products/${product.id}/edit`);
+  }
+
   return (
     <Box as="section" py={{ base: 12, md: 16 }}>
       <Container maxW="6xl" px={{ base: 6, md: 8 }}>
@@ -90,6 +124,49 @@ function ProductDetailPage({ product }) {
         >
           Back to Products
         </Button>
+
+        {canManage && (
+          <Stack
+            direction={{ base: 'column', sm: 'row' }}
+            spacing={3}
+            mb={6}
+            bg="cream.100"
+            border="1px solid"
+            borderColor="cream.300"
+            borderRadius="lg"
+            p={3}
+            alignItems="center"
+            boxShadow="sm"
+          >
+            <Text fontSize="sm" color="earth.500" fontWeight="semibold">
+              Manage listing
+            </Text>
+            <Button
+              size="sm"
+              colorScheme="brand"
+              variant="solid"
+              onClick={handleEdit}
+              leftIcon={<FiEdit />}
+            >
+              Edit
+            </Button>
+            <Button
+              size="sm"
+              colorScheme="red"
+              variant="ghost"
+              onClick={handleDelete}
+              leftIcon={<FiTrash2 />}
+              _hover={{ bg: 'red.50', color: 'red.600' }}
+            >
+              Delete
+            </Button>
+            {actionMessage && (
+              <Text fontSize="sm" color="earth.500">
+                {actionMessage}
+              </Text>
+            )}
+          </Stack>
+        )}
 
         <SimpleGrid columns={{ base: 1, md: 2 }} gap={{ base: 10, md: 16 }} alignItems="start">
           <Box
